@@ -1,0 +1,16 @@
+# Expected: error, no item named silver_key
+
+room "Cave" {
+  description "A dark cave.";
+  exit north -> "Hall";
+  exit east -> "Hall" locked by silver_key;
+}
+
+room "Hall" {
+  description "A stone hall.";
+  item treasure;
+  exit south -> "Cave";
+}
+
+start "Cave";
+goal: have treasure;

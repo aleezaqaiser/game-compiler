@@ -1,0 +1,16 @@
+# Expected: warning, torch is never used
+
+room "Cave" {
+  description "A dark cave.";
+  exit north -> "Hall";
+  item torch;
+}
+
+room "Hall" {
+  description "A stone hall.";
+  item treasure;
+  exit south -> "Cave";
+}
+
+start "Cave";
+goal: have treasure;

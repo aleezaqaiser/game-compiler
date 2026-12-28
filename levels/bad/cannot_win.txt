@@ -1,0 +1,16 @@
+# Expected: errors, Vault cannot be reached and treasure cannot be collected
+
+room "Cave" {
+  description "A dark cave.";
+  exit east -> "Vault" locked by golden_key;
+}
+
+room "Vault" {
+  description "A vault.";
+  item golden_key;
+  item treasure;
+  exit west -> "Cave";
+}
+
+start "Cave";
+goal: have treasure;

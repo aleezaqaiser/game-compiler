@@ -1,0 +1,20 @@
+# Expected: error, Attic cannot be reached
+
+room "Cave" {
+  description "A dark cave.";
+  exit north -> "Hall";
+}
+
+room "Hall" {
+  description "A stone hall.";
+  item treasure;
+  exit south -> "Cave";
+}
+
+room "Attic" {
+  description "An old attic.";
+  exit south -> "Cave";
+}
+
+start "Cave";
+goal: have treasure;

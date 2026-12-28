@@ -1,0 +1,20 @@
+# Expected: warning, Pit has no way back
+
+room "Cave" {
+  description "A dark cave.";
+  exit north -> "Hall";
+  exit east -> "Pit";
+}
+
+room "Hall" {
+  description "A stone hall.";
+  item treasure;
+  exit south -> "Cave";
+}
+
+room "Pit" {
+  description "A deep pit.";
+}
+
+start "Cave";
+goal: have treasure;

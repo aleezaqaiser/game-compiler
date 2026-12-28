@@ -1,0 +1,15 @@
+# Expected: error, start room Lobby does not exist
+
+room "Cave" {
+  description "A dark cave.";
+  exit north -> "Hall";
+}
+
+room "Hall" {
+  description "A stone hall.";
+  item treasure;
+  exit south -> "Cave";
+}
+
+start "Lobby";
+goal: have treasure;

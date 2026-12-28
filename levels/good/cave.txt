@@ -1,0 +1,22 @@
+# Expected: no errors
+
+room "Cave" {
+  description "A dark cave.";
+  exit north -> "Hall";
+  exit east -> "Vault" locked by golden_key;
+}
+
+room "Hall" {
+  description "A stone hall.";
+  item golden_key;
+  exit south -> "Cave";
+}
+
+room "Vault" {
+  description "A shining vault.";
+  item treasure;
+  exit west -> "Cave";
+}
+
+start "Cave";
+goal: have treasure;
